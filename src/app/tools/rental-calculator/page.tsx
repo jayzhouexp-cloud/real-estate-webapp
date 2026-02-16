@@ -1,0 +1,286 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import { WizardStep } from '@/components/WizardStep';
+import { Calculator, DollarSign, Percent, TrendingUp, RefreshCw } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+export default function RentalCalculator() {
+  const [values, setValues] = useState({
+    purchasePrice: 500000,
+    downPaymentPercent: 20,
+    interestRate: 5.5,
+    loanTerm: 25,
+    rentalIncome: 3500,
+    propertyTax: 300,
+    insurance: 100,
+    maintenance: 150,
+    vacancyRate: 5,
+    managementFee: 0,
+  });
+
+  const results = useMemo(() => {
+    const downPayment = values.purchasePrice * (values.downPaymentPercent / 100);
+    const loanAmount = values.purchasePrice - downPayment;
+    
+    // Monthly Mortgage Payment (Amortization)
+    const monthlyRate = values.interestRate / 100 / 12;
+    const numberOfPayments = values.loanTerm * 12;
+    const mortgagePayment = loanAmount * 
+      (monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+      (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+
+    // Expenses
+    const vacancyCost = values.rentalIncome * (values.vacancyRate / 100);
+    const managementCost = values.rentalIncome * (values.managementFee / 100);
+    const totalExpenses = mortgagePayment + values.propertyTax + values.insurance + values.maintenance + vacancyCost + managementCost;
+
+    // Cash Flow
+    const cashFlow = values.rentalIncome - totalExpenses;
+    
+    // ROI (Annual Cash Flow / Down Payment)
+    const annualCashFlow = cashFlow * 12;
+    const roi = (annualCashFlow / downPayment) * 100;
+
+    return {
+      downPayment,
+      loanAmount,
+      mortgagePayment,
+      totalExpenses,
+      cashFlow,
+      roi,
+      vacancyCost,
+      managementCost
+    };
+  }, [values]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setValues(prev => ({
+      ...prev,
+      [name]: Number(value)
+    }));
+  };
+
+  const formatter = new Intl.NumberFormat('en-CA', {
+    style: 'currency',
+    currency: 'CAD',
+    maximumFractionDigits: 0,
+  });
+
+  return (
+    <div className="min-h-screen flex flex-col relative bg-gray-50">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0 bg-cover bg-center bg-fixed" style={{
+         backgroundImage: "linear-gradient(rgba(249, 250, 251, 0.90), rgba(249, 250, 251, 0.90)), url('/hero-bg.jpg')"
+      }} />
+
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 py-8">
+      <div className="text-center mb-12">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Rental Property Calculator</h1>
+        <p className="text-gray-600 max-w-2xl mx-auto">
+          Analyze potential investment properties quickly. Calculate cash flow, ROI, and mortgage payments to make smarter decisions.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Input Column */}
+        <div className="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-200 h-fit">
+          <h3 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+            <Calculator className="w-5 h-5 text-blue-600" />
+            Property Details
+          </h3>
+          
+          <div className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Purchase Price</label>
+              <div className="relative">
+                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <input
+                  type="number"
+                  name="purchasePrice"
+                  value={values.purchasePrice}
+                  onChange={handleChange}
+                  className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Down Payment (%)</label>
+                <div className="relative">
+                  <Percent className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <input
+                    type="number"
+                    name="downPaymentPercent"
+                    value={values.downPaymentPercent}
+                    onChange={handleChange}
+                    className="w-full pl-4 pr-9 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Interest Rate (%)</label>
+                <div className="relative">
+                  <Percent className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <input
+                    type="number"
+                    name="interestRate"
+                    step="0.1"
+                    value={values.interestRate}
+                    onChange={handleChange}
+                    className="w-full pl-4 pr-9 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-gray-100 my-4 pt-4">
+              <h4 className="text-sm font-semibold text-gray-900 mb-4">Monthly Income & Expenses</h4>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Rental Income</label>
+                  <div className="relative">
+                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input
+                      type="number"
+                      name="rentalIncome"
+                      value={values.rentalIncome}
+                      onChange={handleChange}
+                      className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Property Tax</label>
+                    <input
+                      type="number"
+                      name="propertyTax"
+                      value={values.propertyTax}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Insurance</label>
+                    <input
+                      type="number"
+                      name="insurance"
+                      value={values.insurance}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Maintenance</label>
+                    <input
+                      type="number"
+                      name="maintenance"
+                      value={values.maintenance}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Vacancy (%)</label>
+                    <input
+                      type="number"
+                      name="vacancyRate"
+                      value={values.vacancyRate}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Results Column */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* Main KPI Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className={`p-6 rounded-2xl shadow-sm border ${results.cashFlow > 0 ? 'bg-green-50 border-green-100' : 'bg-red-50 border-red-100'}`}>
+              <div className="flex items-center gap-2 mb-2">
+                <DollarSign className={`w-5 h-5 ${results.cashFlow > 0 ? 'text-green-600' : 'text-red-600'}`} />
+                <h3 className={`text-sm font-bold uppercase tracking-wide ${results.cashFlow > 0 ? 'text-green-800' : 'text-red-800'}`}>Monthly Cash Flow</h3>
+              </div>
+              <p className={`text-3xl font-bold ${results.cashFlow > 0 ? 'text-green-900' : 'text-red-900'}`}>
+                {formatter.format(results.cashFlow)}
+              </p>
+            </div>
+
+            <div className="bg-blue-50 p-6 rounded-2xl shadow-sm border border-blue-100">
+              <div className="flex items-center gap-2 mb-2">
+                <TrendingUp className="w-5 h-5 text-blue-600" />
+                <h3 className="text-sm font-bold uppercase tracking-wide text-blue-800">Cash on Cash ROI</h3>
+              </div>
+              <p className="text-3xl font-bold text-blue-900">
+                {results.roi.toFixed(2)}%
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+              <div className="flex items-center gap-2 mb-2">
+                <RefreshCw className="w-5 h-5 text-gray-600" />
+                <h3 className="text-sm font-bold uppercase tracking-wide text-gray-800">Cap Rate</h3>
+              </div>
+              <p className="text-3xl font-bold text-gray-900">
+                {((((values.rentalIncome * 12) - (results.totalExpenses - results.mortgagePayment) * 12) / values.purchasePrice) * 100).toFixed(2)}%
+              </p>
+            </div>
+          </div>
+
+          {/* Breakdown */}
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+            <h3 className="text-lg font-bold text-gray-900 mb-6">Monthly Breakdown</h3>
+            
+            <div className="space-y-4">
+              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <span className="font-medium text-gray-700">Income</span>
+                <span className="font-bold text-green-600">+{formatter.format(values.rentalIncome)}</span>
+              </div>
+
+              <div className="pl-4 space-y-2 border-l-2 border-gray-100">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">Mortgage Payment</span>
+                  <span className="text-red-500">-{formatter.format(results.mortgagePayment)}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">Property Tax</span>
+                  <span className="text-red-500">-{formatter.format(values.propertyTax)}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">Insurance</span>
+                  <span className="text-red-500">-{formatter.format(values.insurance)}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">Maintenance</span>
+                  <span className="text-red-500">-{formatter.format(values.maintenance)}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">Vacancy Allowance ({values.vacancyRate}%)</span>
+                  <span className="text-red-500">-{formatter.format(results.vacancyCost)}</span>
+                </div>
+              </div>
+
+              <div className="flex justify-between items-center p-3 bg-gray-900 text-white rounded-lg mt-4">
+                <span className="font-medium">Net Operating Income (Monthly)</span>
+                <span className="font-bold">{formatter.format(values.rentalIncome - (results.totalExpenses - results.mortgagePayment))}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  );
+}
