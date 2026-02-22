@@ -18,7 +18,7 @@ export function LocationStep({ onNext, onBack }: LocationProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isAddressSelected, setIsAddressSelected] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLFormElement>(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
