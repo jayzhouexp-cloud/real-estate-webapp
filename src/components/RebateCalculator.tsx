@@ -1,29 +1,21 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function RebateCalculator() {
   const { language } = useLanguage();
   
-  const [agreedPrice, setAgreedPrice] = useState<number | ''>('');
-  const [purchaseDate, setPurchaseDate] = useState<string>('');
+  // Set default values so it's instantly reactive
+  const today = new Date().toISOString().split('T')[0];
+  const [agreedPrice, setAgreedPrice] = useState<number>(800000);
+  const [purchaseDate, setPurchaseDate] = useState<string>(today);
   const [isPrimary, setIsPrimary] = useState<boolean>(true);
   const [isFTHB, setIsFTHB] = useState<boolean>(true);
 
-  const [results, setResults] = useState<{
-    netPrice: number;
-    gstRefund: number;
-    pstRefund: number;
-    totalRebate: number;
-    finalEffectivePrice: number;
-  } | null>(null);
-
-  const calculateRebate = () => {
-    if (!agreedPrice || !purchaseDate) {
-      alert(language === 'zh' ? "请输入有效的销售价格和日期。" : "Please enter a valid sale price and date.");
-      return;
-    }
+  // useMemo replaces the old button. Calculates dynamically on every change.
+  const results = useMemo(() => {
+    if (!agreedPrice || !purchaseDate) return null;
 
     const price = Number(agreedPrice);
     const netPrice = (price + 24000) / 1.13;
@@ -69,16 +61,21 @@ export default function RebateCalculator() {
     const totalRebate = gstRefund + pstRefund;
     const finalEffectivePrice = price - totalRebate;
 
-    setResults({
+    return {
       netPrice,
       gstRefund,
       pstRefund,
       totalRebate,
       finalEffectivePrice
-    });
-  };
+    };
+  }, [agreedPrice, purchaseDate, isPrimary, isFTHB]);
 
-  const formatter = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
+  const formatter = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+
+  // Slider bounds
+  const minPrice = 300000;
+  const maxPrice = 3000000;
+  const sliderPercent = Math.max(0, Math.min(100, ((agreedPrice - minPrice) / (maxPrice - minPrice)) * 100));
 
   return (
     <div className="max-w-xl mx-auto p-6 md:p-8 bg-white rounded-xl shadow-lg border border-slate-200 text-slate-800">
@@ -86,19 +83,56 @@ export default function RebateCalculator() {
         {language === 'zh' ? 'HST退税计算器' : 'HST Rebate Calculator'}
       </h2>
       
-      <div className="space-y-5">
-        <div>
-          <label className="block text-sm font-semibold text-slate-700 mb-1">
-            {language === 'zh' ? '协议销售价格 ($)' : 'Agreed Sale Price ($)'}
-          </label>
-          <input 
-            type="number" 
-            value={agreedPrice} 
-            onChange={e => setAgreedPrice(e.target.value ? Number(e.target.value) : '')} 
-            placeholder={language === 'zh' ? "例如：800000" : "e.g., 800000"} 
-            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900" 
-          />
-          <p className="text-xs text-rose-600 mt-1">
+      <div className="space-y-6">
+        
+        {/* Dynamic Slider Input */}
+        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <div className="flex justify-between items-end mb-4">
+            <label className="block text-sm font-semibold text-slate-700">
+              {language === 'zh' ? '协议销售价格 ($)' : 'Agreed Sale Price ($)'}
+            </label>
+            <div className="text-3xl font-bold text-blue-600 tracking-tight">
+              {formatter.format(agreedPrice)}
+            </div>
+          </div>
+          
+          {/* Custom Slider with House Icon */}
+          <div className="relative w-full h-12 flex items-center mb-2 group">
+            {/* The visual track */}
+            <div className="absolute w-full h-3 bg-slate-200 rounded-full overflow-hidden shadow-inner">
+              <div className="h-full bg-blue-500 transition-all duration-75" style={{ width: `${sliderPercent}%` }}></div>
+            </div>
+            {/* The house icon acting as thumb */}
+            <div 
+              className="absolute text-4xl transition-all duration-75 pointer-events-none drop-shadow-md z-10 -mt-2"
+              style={{ left: `calc(${sliderPercent}% - 20px)` }}
+            >
+              🏠
+            </div>
+            {/* The actual hidden range input */}
+            <input 
+              type="range" 
+              min={minPrice} 
+              max={maxPrice} 
+              step={10000}
+              value={agreedPrice} 
+              onChange={e => setAgreedPrice(Number(e.target.value))} 
+              className="absolute w-full h-full opacity-0 cursor-pointer z-20"
+            />
+          </div>
+
+          {/* Number Input Fallback for exact amounts */}
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-sm text-slate-500 whitespace-nowrap">{language === 'zh' ? '手动输入:' : 'Manual input:'}</span>
+            <input 
+              type="number" 
+              value={agreedPrice || ''} 
+              onChange={e => setAgreedPrice(e.target.value ? Number(e.target.value) : 0)} 
+              placeholder={language === 'zh' ? "或者输入精确金额..." : "Or enter exact amount..."} 
+              className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-700 text-sm shadow-sm" 
+            />
+          </div>
+          <p className="text-xs text-rose-600 mt-3 font-medium">
             {language === 'zh' 
               ? '输入合同价格，通常包含13% HST并已扣除2.4万建筑商PST抵扣额。' 
               : 'Enter the contract price, which typically includes 13% HST minus the $24k builder PST deduction.'}
@@ -113,50 +147,45 @@ export default function RebateCalculator() {
             type="date" 
             value={purchaseDate} 
             onChange={e => setPurchaseDate(e.target.value)} 
-            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900" 
+            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm" 
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-semibold text-slate-700 mb-1">
-            {language === 'zh' ? '物业用途' : 'Property Usage'}
-          </label>
-          <select 
-            value={isPrimary ? 'primary' : 'investment'} 
-            onChange={e => setIsPrimary(e.target.value === 'primary')} 
-            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900"
-          >
-            <option value="primary">{language === 'zh' ? '自住首要居所' : 'Primary Residence'}</option>
-            <option value="investment">{language === 'zh' ? '投资 (出租)' : 'Investment (Rental)'}</option>
-          </select>
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-1">
+              {language === 'zh' ? '物业用途' : 'Property Usage'}
+            </label>
+            <select 
+              value={isPrimary ? 'primary' : 'investment'} 
+              onChange={e => setIsPrimary(e.target.value === 'primary')} 
+              className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm"
+            >
+              <option value="primary">{language === 'zh' ? '自住首要居所' : 'Primary Residence'}</option>
+              <option value="investment">{language === 'zh' ? '投资 (出租)' : 'Investment (Rental)'}</option>
+            </select>
+          </div>
 
-        <div>
-          <label className="block text-sm font-semibold text-slate-700 mb-1">
-            {language === 'zh' ? '买家类型' : 'Buyer Type'}
-          </label>
-          <select 
-            value={isFTHB ? 'yes' : 'no'} 
-            onChange={e => setIsFTHB(e.target.value === 'yes')} 
-            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900"
-          >
-            <option value="yes">{language === 'zh' ? '首次购房者' : 'First-Time Home Buyer'}</option>
-            <option value="no">{language === 'zh' ? '改善型/投资者 (非首次)' : 'Upgrader / Investor (Not First-Time)'}</option>
-          </select>
+          <div>
+            <label className="block text-sm font-semibold text-slate-700 mb-1">
+              {language === 'zh' ? '买家类型' : 'Buyer Type'}
+            </label>
+            <select 
+              value={isFTHB ? 'yes' : 'no'} 
+              onChange={e => setIsFTHB(e.target.value === 'yes')} 
+              className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm"
+            >
+              <option value="yes">{language === 'zh' ? '首次购房者' : 'First-Time Home Buyer'}</option>
+              <option value="no">{language === 'zh' ? '改善型/投资者 (非首次)' : 'Upgrader / Investor (Not First-Time)'}</option>
+            </select>
+          </div>
         </div>
-
-        <button 
-          onClick={calculateRebate} 
-          className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm transition-colors mt-2"
-        >
-          {language === 'zh' ? '计算最终价格' : 'Calculate Final Price'}
-        </button>
       </div>
 
       {results && (
-        <div className="mt-8 p-5 bg-blue-50 border border-blue-100 rounded-lg">
-          <h3 className="text-lg font-bold text-blue-900 mb-4">
-            {language === 'zh' ? '计算结果' : 'Calculation Results'}
+        <div className="mt-8 p-6 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-xl shadow-inner transition-all duration-300">
+          <h3 className="text-lg font-bold text-blue-900 mb-4 flex items-center gap-2">
+            📊 {language === 'zh' ? '计算结果' : 'Calculation Results'}
           </h3>
           
           <div className="space-y-3 text-sm md:text-base">
@@ -176,13 +205,13 @@ export default function RebateCalculator() {
                   : formatter.format(results.pstRefund)}
               </span>
             </div>
-            <div className="flex justify-between font-semibold text-slate-800 pt-2 border-t border-blue-200">
+            <div className="flex justify-between font-semibold text-slate-800 pt-3 mt-2 border-t border-blue-200">
               <span>{language === 'zh' ? '现金退税总额:' : 'Total Cash Rebate:'}</span> 
-              <span>{formatter.format(results.totalRebate)}</span>
+              <span className="text-blue-700 text-lg">{formatter.format(results.totalRebate)}</span>
             </div>
-            <div className="flex justify-between text-lg md:text-xl font-bold text-emerald-700 pt-3 mt-1">
+            <div className="flex justify-between items-center text-lg md:text-2xl font-bold text-emerald-700 pt-4 mt-2 border-t-2 border-emerald-200">
               <span>{language === 'zh' ? '实际最终价格:' : 'Effective Final Price:'}</span> 
-              <span>{formatter.format(results.finalEffectivePrice)}</span>
+              <span className="bg-emerald-100 px-3 py-1 rounded-lg drop-shadow-sm">{formatter.format(results.finalEffectivePrice)}</span>
             </div>
           </div>
         </div>
