@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { Home, Briefcase, UserCheck, RefreshCw } from 'lucide-react';
 
 export default function RebateCalculator() {
   const { language } = useLanguage();
@@ -140,44 +141,79 @@ export default function RebateCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-slate-700 mb-1">
+          <label className="block text-sm font-semibold text-slate-700 mb-2">
             {language === 'zh' ? '购房日期 (合同签署日)' : 'Date of Purchase'}
           </label>
           <input 
             type="date" 
             value={purchaseDate} 
             onChange={e => setPurchaseDate(e.target.value)} 
-            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm" 
+            className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm" 
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Toggles Instead of Dropdowns */}
+        <div className="space-y-5">
+          {/* Property Usage Toggle */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-1">
+            <label className="block text-sm font-semibold text-slate-700 mb-2">
               {language === 'zh' ? '物业用途' : 'Property Usage'}
             </label>
-            <select 
-              value={isPrimary ? 'primary' : 'investment'} 
-              onChange={e => setIsPrimary(e.target.value === 'primary')} 
-              className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm"
-            >
-              <option value="primary">{language === 'zh' ? '自住首要居所' : 'Primary Residence'}</option>
-              <option value="investment">{language === 'zh' ? '投资 (出租)' : 'Investment (Rental)'}</option>
-            </select>
+            <div className="grid grid-cols-2 gap-3 p-1 bg-slate-100 rounded-xl border border-slate-200">
+              <button 
+                onClick={() => setIsPrimary(true)}
+                className={`flex flex-col items-center justify-center p-3 rounded-lg transition-all ${
+                  isPrimary 
+                    ? 'bg-white shadow-sm ring-1 ring-slate-200 text-blue-600' 
+                    : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Home className="w-5 h-5 mb-1" />
+                <span className="font-semibold text-sm">{language === 'zh' ? '自住居所' : 'Primary Residence'}</span>
+              </button>
+              <button 
+                onClick={() => setIsPrimary(false)}
+                className={`flex flex-col items-center justify-center p-3 rounded-lg transition-all ${
+                  !isPrimary 
+                    ? 'bg-white shadow-sm ring-1 ring-slate-200 text-orange-600' 
+                    : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Briefcase className="w-5 h-5 mb-1" />
+                <span className="font-semibold text-sm">{language === 'zh' ? '投资 (出租)' : 'Investment (Rental)'}</span>
+              </button>
+            </div>
           </div>
 
+          {/* Buyer Type Toggle */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-1">
+            <label className="block text-sm font-semibold text-slate-700 mb-2">
               {language === 'zh' ? '买家类型' : 'Buyer Type'}
             </label>
-            <select 
-              value={isFTHB ? 'yes' : 'no'} 
-              onChange={e => setIsFTHB(e.target.value === 'yes')} 
-              className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900 shadow-sm"
-            >
-              <option value="yes">{language === 'zh' ? '首次购房者' : 'First-Time Home Buyer'}</option>
-              <option value="no">{language === 'zh' ? '改善型/投资者 (非首次)' : 'Upgrader / Investor (Not First-Time)'}</option>
-            </select>
+            <div className="grid grid-cols-2 gap-3 p-1 bg-slate-100 rounded-xl border border-slate-200">
+              <button 
+                onClick={() => setIsFTHB(true)}
+                className={`flex flex-col items-center justify-center p-3 rounded-lg transition-all ${
+                  isFTHB 
+                    ? 'bg-white shadow-sm ring-1 ring-slate-200 text-emerald-600' 
+                    : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <UserCheck className="w-5 h-5 mb-1" />
+                <span className="font-semibold text-sm text-center">{language === 'zh' ? '首次购房者' : 'First-Time Buyer'}</span>
+              </button>
+              <button 
+                onClick={() => setIsFTHB(false)}
+                className={`flex flex-col items-center justify-center p-3 rounded-lg transition-all ${
+                  !isFTHB 
+                    ? 'bg-white shadow-sm ring-1 ring-slate-200 text-purple-600' 
+                    : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <RefreshCw className="w-5 h-5 mb-1" />
+                <span className="font-semibold text-sm text-center">{language === 'zh' ? '改善型/投资者' : 'Upgrader / Investor'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
