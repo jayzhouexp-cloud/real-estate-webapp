@@ -76,7 +76,7 @@ export default function RebateCalculator() {
 
   // Slider bounds
   const minPrice = 300000;
-  const maxPrice = 3000000;
+  const maxPrice = 2000000;
   const sliderPercent = Math.max(0, Math.min(100, ((agreedPrice - minPrice) / (maxPrice - minPrice)) * 100));
 
   return (
