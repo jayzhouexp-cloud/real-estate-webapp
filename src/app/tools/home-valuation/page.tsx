@@ -6,6 +6,8 @@ import { Landing } from '@/components/wizard/Landing';
 import { LocationStep } from '@/components/wizard/LocationStep';
 import { ContactStep } from '@/components/wizard/ContactStep';
 import { SuccessStep } from '@/components/wizard/SuccessStep';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
 
 type FormData = {
   intent: string;
@@ -30,7 +32,9 @@ export default function HomeValuationTool() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative items-center justify-center bg-gray-50 py-12 px-4">
+    <div className="min-h-screen flex flex-col relative bg-gray-50">
+      <Header />
+      <div className="flex-grow flex flex-col items-center justify-center relative py-12 px-4">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0 bg-cover bg-center bg-fixed" style={{
          backgroundImage: "linear-gradient(rgba(27, 89, 152, 0.60), rgba(27, 89, 152, 0.60)), url('/hero-bg.jpg')"
@@ -64,6 +68,8 @@ export default function HomeValuationTool() {
         )}
       </AnimatePresence>
       </div>
+      </div>
+      <Footer />
     </div>
   );
 }

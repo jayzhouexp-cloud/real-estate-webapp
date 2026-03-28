@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { WizardStep } from '../WizardStep';
+import { useLanguage } from '@/context/LanguageContext';
 import { MapPin, Loader2 } from 'lucide-react';
 
 interface LocationProps {
@@ -13,6 +14,7 @@ interface Suggestion {
 }
 
 export function LocationStep({ onNext, onBack }: LocationProps) {
+  const { language } = useLanguage();
   const [address, setAddress] = useState('');
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -77,8 +79,8 @@ export function LocationStep({ onNext, onBack }: LocationProps) {
 
   return (
     <WizardStep
-      title="What is the property address?"
-      subtitle="Enter the exact address to get the most accurate estimate."
+      title="{language === 'zh' ? '物业地址是什么？' : 'What is the property address?'}"
+      subtitle="{language === 'zh' ? '输入确切地址以获取最准确的估值。' : 'Enter the exact address to get the most accurate estimate.'}"
       onBack={onBack}
     >
       <form onSubmit={handleSubmit} className="max-w-md mx-auto relative" ref={wrapperRef}>
@@ -87,7 +89,7 @@ export function LocationStep({ onNext, onBack }: LocationProps) {
           
           <input
             type="text"
-            placeholder="Enter street address"
+            placeholder="{language === 'zh' ? '输入街道地址' : 'Enter street address'}"
             value={address}
             onChange={(e) => {
               setAddress(e.target.value);
@@ -128,7 +130,7 @@ export function LocationStep({ onNext, onBack }: LocationProps) {
           disabled={!isAddressSelected || address.length < 5}
           className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
         >
-          Next Step
+          {language === 'zh' ? '下一步' : 'Next Step'}
         </button>
       </form>
     </WizardStep>

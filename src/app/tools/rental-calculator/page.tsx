@@ -3,9 +3,13 @@
 import { useState, useMemo } from 'react';
 import { WizardStep } from '@/components/WizardStep';
 import { Calculator, DollarSign, Percent, TrendingUp, RefreshCw } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function RentalCalculator() {
+  const { language } = useLanguage();
   const [values, setValues] = useState({
     purchasePrice: 500000,
     downPaymentPercent: 20,
@@ -70,6 +74,8 @@ export default function RentalCalculator() {
 
   return (
     <div className="min-h-screen flex flex-col relative bg-gray-50">
+      <Header />
+      <div className="flex-grow flex flex-col relative">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0 bg-cover bg-center bg-fixed" style={{
          backgroundImage: "linear-gradient(rgba(249, 250, 251, 0.90), rgba(249, 250, 251, 0.90)), url('/hero-bg.jpg')"
@@ -77,7 +83,7 @@ export default function RentalCalculator() {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 py-8">
       <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Rental Property Calculator</h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{language === 'zh' ? '租金回报计算器' : 'Rental Property Calculator'}</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
           Analyze potential investment properties quickly. Calculate cash flow, ROI, and mortgage payments to make smarter decisions.
         </p>
@@ -93,7 +99,7 @@ export default function RentalCalculator() {
           
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Purchase Price</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '购买价格' : 'Purchase Price'}</label>
               <div className="relative">
                 <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
@@ -108,7 +114,7 @@ export default function RentalCalculator() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Down Payment (%)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '首付比例 (%)' : 'Down Payment (%)'}</label>
                 <div className="relative">
                   <Percent className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
@@ -121,7 +127,7 @@ export default function RentalCalculator() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Interest Rate (%)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '贷款利率 (%)' : 'Interest Rate (%)'}</label>
                 <div className="relative">
                   <Percent className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
@@ -137,11 +143,11 @@ export default function RentalCalculator() {
             </div>
 
             <div className="border-t border-gray-100 my-4 pt-4">
-              <h4 className="text-sm font-semibold text-gray-900 mb-4">Monthly Income & Expenses</h4>
+              <h4 className="text-sm font-semibold text-gray-900 mb-4">{language === 'zh' ? '每月收入与支出' : 'Monthly Income & Expenses'}</h4>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Rental Income</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '租金收入' : 'Rental Income'}</label>
                   <div className="relative">
                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <input
@@ -156,7 +162,7 @@ export default function RentalCalculator() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Property Tax</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '地税' : 'Property Tax'}</label>
                     <input
                       type="number"
                       name="propertyTax"
@@ -166,7 +172,7 @@ export default function RentalCalculator() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Insurance</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '保险' : 'Insurance'}</label>
                     <input
                       type="number"
                       name="insurance"
@@ -179,7 +185,7 @@ export default function RentalCalculator() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Maintenance</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '维护费' : 'Maintenance'}</label>
                     <input
                       type="number"
                       name="maintenance"
@@ -189,7 +195,7 @@ export default function RentalCalculator() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Vacancy (%)</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">{language === 'zh' ? '空置率 (%)' : 'Vacancy (%)'}</label>
                     <input
                       type="number"
                       name="vacancyRate"
@@ -211,7 +217,7 @@ export default function RentalCalculator() {
             <div className={`p-6 rounded-2xl shadow-sm border ${results.cashFlow > 0 ? 'bg-green-50 border-green-100' : 'bg-red-50 border-red-100'}`}>
               <div className="flex items-center gap-2 mb-2">
                 <DollarSign className={`w-5 h-5 ${results.cashFlow > 0 ? 'text-green-600' : 'text-red-600'}`} />
-                <h3 className={`text-sm font-bold uppercase tracking-wide ${results.cashFlow > 0 ? 'text-green-800' : 'text-red-800'}`}>Monthly Cash Flow</h3>
+                <h3 className={`text-sm font-bold uppercase tracking-wide ${results.cashFlow > 0 ? 'text-green-800' : 'text-red-800'}`}>{language === 'zh' ? '每月现金流' : 'Monthly Cash Flow'}</h3>
               </div>
               <p className={`text-3xl font-bold ${results.cashFlow > 0 ? 'text-green-900' : 'text-red-900'}`}>
                 {formatter.format(results.cashFlow)}
@@ -221,7 +227,7 @@ export default function RentalCalculator() {
             <div className="bg-blue-50 p-6 rounded-2xl shadow-sm border border-blue-100">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="w-5 h-5 text-blue-600" />
-                <h3 className="text-sm font-bold uppercase tracking-wide text-blue-800">Cash on Cash ROI</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wide text-blue-800">{language === 'zh' ? '现金投资回报率' : 'Cash on Cash ROI'}</h3>
               </div>
               <p className="text-3xl font-bold text-blue-900">
                 {results.roi.toFixed(2)}%
@@ -231,7 +237,7 @@ export default function RentalCalculator() {
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
               <div className="flex items-center gap-2 mb-2">
                 <RefreshCw className="w-5 h-5 text-gray-600" />
-                <h3 className="text-sm font-bold uppercase tracking-wide text-gray-800">Cap Rate</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wide text-gray-800">{language === 'zh' ? '资本化率 (Cap Rate)' : 'Cap Rate'}</h3>
               </div>
               <p className="text-3xl font-bold text-gray-900">
                 {((((values.rentalIncome * 12) - (results.totalExpenses - results.mortgagePayment) * 12) / values.purchasePrice) * 100).toFixed(2)}%
@@ -241,39 +247,39 @@ export default function RentalCalculator() {
 
           {/* Breakdown */}
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-            <h3 className="text-lg font-bold text-gray-900 mb-6">Monthly Breakdown</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-6">{language === 'zh' ? '每月明细' : 'Monthly Breakdown'}</h3>
             
             <div className="space-y-4">
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="font-medium text-gray-700">Income</span>
+                <span className="font-medium text-gray-700">{language === 'zh' ? '收入' : 'Income'}</span>
                 <span className="font-bold text-green-600">+{formatter.format(values.rentalIncome)}</span>
               </div>
 
               <div className="pl-4 space-y-2 border-l-2 border-gray-100">
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">Mortgage Payment</span>
+                  <span className="text-gray-600">{language === 'zh' ? '抵押贷款还款' : 'Mortgage Payment'}</span>
                   <span className="text-red-500">-{formatter.format(results.mortgagePayment)}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">Property Tax</span>
+                  <span className="text-gray-600">{language === 'zh' ? '地税' : 'Property Tax'}</span>
                   <span className="text-red-500">-{formatter.format(values.propertyTax)}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">Insurance</span>
+                  <span className="text-gray-600">{language === 'zh' ? '保险' : 'Insurance'}</span>
                   <span className="text-red-500">-{formatter.format(values.insurance)}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">Maintenance</span>
+                  <span className="text-gray-600">{language === 'zh' ? '维护费' : 'Maintenance'}</span>
                   <span className="text-red-500">-{formatter.format(values.maintenance)}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
-                  <span className="text-gray-600">Vacancy Allowance ({values.vacancyRate}%)</span>
+                  <span className="text-gray-600">{language === 'zh' ? `空置备用金 (${values.vacancyRate}%)` : `Vacancy Allowance (${values.vacancyRate}%)`}</span>
                   <span className="text-red-500">-{formatter.format(results.vacancyCost)}</span>
                 </div>
               </div>
 
               <div className="flex justify-between items-center p-3 bg-gray-900 text-white rounded-lg mt-4">
-                <span className="font-medium">Net Operating Income (Monthly)</span>
+                <span className="font-medium">{language === 'zh' ? '净营业收入 (每月)' : 'Net Operating Income (Monthly)'}</span>
                 <span className="font-bold">{formatter.format(values.rentalIncome - (results.totalExpenses - results.mortgagePayment))}</span>
               </div>
             </div>
@@ -281,6 +287,8 @@ export default function RentalCalculator() {
         </div>
       </div>
       </div>
+      </div>
+      <Footer />
     </div>
   );
 }

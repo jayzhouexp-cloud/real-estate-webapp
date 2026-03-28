@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { WizardStep } from '../WizardStep';
+import { useLanguage } from '@/context/LanguageContext';
 import { User, Mail, Phone, TrendingUp } from 'lucide-react';
 
 interface ContactProps {
@@ -9,6 +10,7 @@ interface ContactProps {
 }
 
 export function ContactStep({ address, onSubmit, onBack }: ContactProps) {
+  const { language } = useLanguage();
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
@@ -74,7 +76,7 @@ export function ContactStep({ address, onSubmit, onBack }: ContactProps) {
           <input
             required
             type="email"
-            placeholder="Email Address"
+            placeholder="{language === 'zh' ? '电子邮件地址' : 'Email Address'}"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full pl-12 pr-4 py-4 border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all placeholder-gray-500 text-gray-900 font-medium"
