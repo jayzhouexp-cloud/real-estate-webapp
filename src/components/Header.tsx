@@ -19,11 +19,11 @@ export function Header() {
         {/* Contact and Lang Switcher */}
         <div className="flex items-center gap-4">
           <a
-            href="tel:+18885862349"
+            href="tel:+12269780866"
             className="hidden md:flex items-center gap-2 text-gray-700 hover:text-blue-600 font-medium transition-colors"
           >
             <Phone className="w-4 h-4" />
-            (888) 586-2349
+            (226) 978-0866
           </a>
           
           <button 
