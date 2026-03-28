@@ -138,6 +138,10 @@ export default function RebateCalculator() {
               ? '输入合同价格，通常包含13% HST并已扣除2.4万建筑商PST抵扣额。' 
               : 'Enter the contract price, which typically includes 13% HST minus the $24k builder PST deduction.'}
           </p>
+          <div className="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center text-sm">
+            <span className="font-medium text-slate-600">{language === 'zh' ? '基础价格:' : 'Base Price:'}</span>
+            <span className="font-bold text-slate-800 tracking-tight">{formatter.format(results?.netPrice || (Number(agreedPrice) + 24000) / 1.13)}</span>
+          </div>
         </div>
 
         <div>
@@ -225,10 +229,7 @@ export default function RebateCalculator() {
           </h3>
           
           <div className="space-y-3 text-sm md:text-base">
-            <div className="flex justify-between text-slate-700">
-              <span className="font-medium">{language === 'zh' ? '基础价格:' : 'Net Price (Bare Price):'}</span> 
-              <span>{formatter.format(results.netPrice)}</span>
-            </div>
+            
             <div className="flex justify-between items-center p-2 rounded-lg bg-green-50 border border-green-100 shadow-sm text-green-800">
               <span className="font-semibold">{language === 'zh' ? 'GST 退税 (联邦):' : 'GST Refund (Federal):'}</span> 
               <span className="text-xl font-bold">+{formatter.format(results.gstRefund)}</span>
