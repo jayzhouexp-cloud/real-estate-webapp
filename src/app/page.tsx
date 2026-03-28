@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { Calculator, Home, TrendingUp, CheckCircle, ArrowRight } from 'lucide-react';
+import { Calculator, Home, TrendingUp, CheckCircle, ArrowRight, Percent } from 'lucide-react';
 
 export default function IntroPage() {
   return (
@@ -44,10 +44,10 @@ export default function IntroPage() {
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link 
-                  href="/tools/rental-calculator" 
+                  href="/tools/hst-rebate" 
                   className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm text-white rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2"
                 >
-                  Investor Calculator
+                  HST Rebate Calculator
                 </Link>
               </div>
             </div>
@@ -79,7 +79,7 @@ export default function IntroPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-3 gap-8">
               {/* Tool 1: Rental Calculator */}
               <Link href="/tools/rental-calculator" className="group relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden">
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
@@ -114,6 +114,25 @@ export default function IntroPage() {
                   </p>
                   <span className="inline-flex items-center text-orange-600 font-semibold group-hover:translate-x-2 transition-transform">
                     Get Free Estimate <ArrowRight className="w-4 h-4 ml-2" />
+                  </span>
+                </div>
+              </Link>
+
+              {/* Tool 3: HST Rebate Calculator */}
+              <Link href="/tools/hst-rebate" className="group relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                  <Percent className="w-32 h-32 text-emerald-600" />
+                </div>
+                <div className="relative z-10">
+                  <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <Percent className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-emerald-600 transition-colors">HST Rebate Calculator</h3>
+                  <p className="text-gray-600 mb-6">
+                    Buying a new build in Ontario? Instantly calculate your precise GST/PST rebates based on the new 2025/2026 rules and see your true net cost.
+                  </p>
+                  <span className="inline-flex items-center text-emerald-600 font-semibold group-hover:translate-x-2 transition-transform">
+                    Calculate Rebate <ArrowRight className="w-4 h-4 ml-2" />
                   </span>
                 </div>
               </Link>
