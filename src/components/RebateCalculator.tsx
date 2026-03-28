@@ -18,22 +18,23 @@ export default function RebateCalculator() {
   const results = useMemo(() => {
     if (!agreedPrice || !purchaseDate) return null;
 
-    const price = Number(agreedPrice);
-    const netPrice = (price + 24000) / 1.13;
+    const netPrice = (Number(agreedPrice) + 24000) / 1.13;
     let gstRefund = 0;
     let pstRefund = 0;
 
-    // GST Refund
+    // 2. Calculate GST Refund (Federal First-Time Home Buyer Rebate)
     if (isFTHB && isPrimary && purchaseDate >= "2025-03-20") {
       if (netPrice <= 1000000) {
         gstRefund = netPrice * 0.05;
         if (gstRefund > 50000) gstRefund = 50000;
       } else if (netPrice < 1500000) {
         gstRefund = ((1500000 - netPrice) / 500000) * 50000;
+      } else {
+        gstRefund = 0;
       }
     }
 
-    // PST Refund
+    // 3. Calculate PST Refund (Ontario Expanded Rebate)
     let expandedPstEligible = false;
     if (purchaseDate >= "2026-04-01") {
       expandedPstEligible = true;
@@ -49,7 +50,7 @@ export default function RebateCalculator() {
       } else if (netPrice > 1850000) {
         pstCap = 24000;
       }
-      if (grossPst > pstCap) grossPst = pstCap;
+      grossPst = Math.min(grossPst, pstCap);
       pstRefund = grossPst - 24000;
     } else {
       if (isPrimary) {
@@ -60,7 +61,7 @@ export default function RebateCalculator() {
     }
 
     const totalRebate = gstRefund + pstRefund;
-    const finalEffectivePrice = price - totalRebate;
+    const finalEffectivePrice = Number(agreedPrice) - totalRebate;
 
     return {
       netPrice,
