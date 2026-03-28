@@ -100,8 +100,8 @@ export default function RebateCalculator() {
           />
           <p className="text-xs text-rose-600 mt-1">
             {language === 'zh' 
-              ? '假设价格包含13% HST并已扣除2.4万加元建筑商PST抵扣额。' 
-              : 'Assumes price includes 13% HST minus $24k builder PST deduction.'}
+              ? '输入合同价格，通常包含13% HST并已扣除2.4万建筑商PST抵扣额。' 
+              : 'Enter the contract price, which typically includes 13% HST minus the $24k builder PST deduction.'}
           </p>
         </div>
 
