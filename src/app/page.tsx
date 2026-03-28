@@ -48,8 +48,11 @@ export default function IntroPage() {
                 </Link>
                 <Link 
                   href="/tools/hst-rebate" 
-                  className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm text-white rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2"
+                  className="relative px-8 py-4 bg-emerald-600 hover:bg-emerald-700 shadow-[0_0_20px_rgba(16,185,129,0.4)] border border-emerald-500 text-white rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2"
                 >
+                  <div className="absolute -top-4 -right-2 bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full animate-bounce shadow-lg border-2 border-slate-900 whitespace-nowrap">
+                    {language === 'zh' ? '🔥 2026重大利好' : '🔥 Major 2026 Update'}
+                  </div>
                   {language === 'zh' ? 'HST退税计算器' : 'HST Rebate Calculator'}
                 </Link>
               </div>
@@ -123,7 +126,10 @@ export default function IntroPage() {
               </Link>
 
               {/* Tool 3: HST Rebate Calculator */}
-              <Link href="/tools/hst-rebate" className="group relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden">
+              <Link href="/tools/hst-rebate" className="group relative bg-emerald-50/50 rounded-2xl p-8 shadow-md hover:shadow-2xl transition-all border-2 border-emerald-400 overflow-hidden transform hover:-translate-y-1">
+                <div className="absolute top-0 right-0 bg-rose-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl z-20 shadow-sm">
+                  {language === 'zh' ? '🔥 2026最新政策 重大利好' : '🔥 Major 2026 Policy'}
+                </div>
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                   <Percent className="w-32 h-32 text-emerald-600" />
                 </div>
