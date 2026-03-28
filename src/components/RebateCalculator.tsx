@@ -90,7 +90,7 @@ export default function RebateCalculator() {
         <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
           <div className="flex justify-between items-end mb-4">
             <label className="block text-sm font-semibold text-slate-700">
-              {language === 'zh' ? '协议销售价格 ($)' : 'Agreed Sale Price ($)'}
+              {language === 'zh' ? '合同销售价格 ($)' : 'Agreed Sale Price ($)'}
             </label>
             <div className="text-3xl font-bold text-blue-600 tracking-tight">
               {formatter.format(agreedPrice)}
@@ -226,19 +226,19 @@ export default function RebateCalculator() {
           
           <div className="space-y-3 text-sm md:text-base">
             <div className="flex justify-between text-slate-700">
-              <span className="font-medium">{language === 'zh' ? '净价 (裸价):' : 'Net Price (Bare Price):'}</span> 
+              <span className="font-medium">{language === 'zh' ? '基础价格:' : 'Net Price (Bare Price):'}</span> 
               <span>{formatter.format(results.netPrice)}</span>
             </div>
-            <div className="flex justify-between text-slate-700">
-              <span className="font-medium">{language === 'zh' ? 'GST 退税 (联邦):' : 'GST Refund (Federal):'}</span> 
-              <span>{formatter.format(results.gstRefund)}</span>
+            <div className="flex justify-between items-center p-2 rounded-lg bg-green-50 border border-green-100 shadow-sm text-green-800">
+              <span className="font-semibold">{language === 'zh' ? 'GST 退税 (联邦):' : 'GST Refund (Federal):'}</span> 
+              <span className="text-xl font-bold">+{formatter.format(results.gstRefund)}</span>
             </div>
-            <div className="flex justify-between text-slate-700">
-              <span className="font-medium">{language === 'zh' ? 'PST 退税 (安省):' : 'PST Refund (Ontario):'}</span> 
-              <span className={results.pstRefund < 0 ? 'text-rose-600 font-semibold' : 'text-slate-900'}>
+            <div className="flex justify-between items-center p-2 rounded-lg bg-green-50 border border-green-100 shadow-sm text-green-800">
+              <span className="font-semibold">{language === 'zh' ? 'PST 退税 (安省):' : 'PST Refund (Ontario):'}</span> 
+              <span className={results.pstRefund < 0 ? 'text-rose-600 text-xl font-bold' : 'text-xl font-bold'}>
                 {results.pstRefund < 0 
                   ? `- ${formatter.format(Math.abs(results.pstRefund))} ${language === 'zh' ? '(交接时需补交)' : '(Owed)'}` 
-                  : formatter.format(results.pstRefund)}
+                  : `+${formatter.format(results.pstRefund)}`}
               </span>
             </div>
             <div className="flex justify-between font-semibold text-slate-800 pt-3 mt-2 border-t border-blue-200">
