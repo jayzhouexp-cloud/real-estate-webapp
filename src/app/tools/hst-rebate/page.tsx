@@ -1,11 +1,17 @@
 import RebateCalculator from '@/components/RebateCalculator';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
 
 export default function HSTRebatePage() {
   return (
-    <main className="min-h-screen p-8 bg-gray-50 flex items-center justify-center">
-      <div className="w-full">
-        <RebateCalculator />
-      </div>
-    </main>
+    <div className="min-h-screen flex flex-col bg-slate-50 font-sans">
+      <Header />
+      <main className="flex-grow flex items-center justify-center py-16 px-4">
+        <div className="w-full">
+          <RebateCalculator />
+        </div>
+      </main>
+      <Footer />
+    </div>
   );
 }

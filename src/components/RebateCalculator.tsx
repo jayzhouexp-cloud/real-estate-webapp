@@ -78,60 +78,91 @@ export default function RebateCalculator() {
   const formatter = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
 
   return (
-    <div style={{ maxWidth: '500px', margin: '0 auto', padding: '30px', background: 'white', borderRadius: '10px', boxShadow: '0 4px 8px rgba(0,0,0,0.1)', fontFamily: 'system-ui, sans-serif' }}>
-      <h2 style={{ textAlign: 'center', color: '#2c3e50', marginTop: 0 }}>HST Rebate Calculator</h2>
+    <div className="max-w-xl mx-auto p-6 md:p-8 bg-white rounded-xl shadow-lg border border-slate-200 text-slate-800">
+      <h2 className="text-2xl md:text-3xl font-bold text-center text-slate-900 mb-6">HST Rebate Calculator</h2>
       
-      <div style={{ marginBottom: '15px' }}>
-        <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '5px' }}>Agreed Sale Price ($)</label>
-        <input type="number" value={agreedPrice} onChange={e => setAgreedPrice(e.target.value ? Number(e.target.value) : '')} placeholder="e.g., 800000" style={{ width: '100%', padding: '10px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }} />
-        <div style={{ color: '#c0392b', fontSize: '14px', marginTop: '5px' }}>Assumes price includes 13% HST minus $24k builder PST deduction.</div>
-      </div>
+      <div className="space-y-5">
+        <div>
+          <label className="block text-sm font-semibold text-slate-700 mb-1">Agreed Sale Price ($)</label>
+          <input 
+            type="number" 
+            value={agreedPrice} 
+            onChange={e => setAgreedPrice(e.target.value ? Number(e.target.value) : '')} 
+            placeholder="e.g., 800000" 
+            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900" 
+          />
+          <p className="text-xs text-rose-600 mt-1">Assumes price includes 13% HST minus $24k builder PST deduction.</p>
+        </div>
 
-      <div style={{ marginBottom: '15px' }}>
-        <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '5px' }}>Date of Purchase</label>
-        <input type="date" value={purchaseDate} onChange={e => setPurchaseDate(e.target.value)} style={{ width: '100%', padding: '10px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }} />
-      </div>
+        <div>
+          <label className="block text-sm font-semibold text-slate-700 mb-1">Date of Purchase</label>
+          <input 
+            type="date" 
+            value={purchaseDate} 
+            onChange={e => setPurchaseDate(e.target.value)} 
+            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900" 
+          />
+        </div>
 
-      <div style={{ marginBottom: '15px' }}>
-        <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '5px' }}>Property Usage</label>
-        <select value={isPrimary ? 'primary' : 'investment'} onChange={e => setIsPrimary(e.target.value === 'primary')} style={{ width: '100%', padding: '10px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }}>
-          <option value="primary">Primary Residence</option>
-          <option value="investment">Investment (Rental)</option>
-        </select>
-      </div>
+        <div>
+          <label className="block text-sm font-semibold text-slate-700 mb-1">Property Usage</label>
+          <select 
+            value={isPrimary ? 'primary' : 'investment'} 
+            onChange={e => setIsPrimary(e.target.value === 'primary')} 
+            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900"
+          >
+            <option value="primary">Primary Residence</option>
+            <option value="investment">Investment (Rental)</option>
+          </select>
+        </div>
 
-      <div style={{ marginBottom: '15px' }}>
-        <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '5px' }}>Buyer Type</label>
-        <select value={isFTHB ? 'yes' : 'no'} onChange={e => setIsFTHB(e.target.value === 'yes')} style={{ width: '100%', padding: '10px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }}>
-          <option value="yes">First-Time Home Buyer</option>
-          <option value="no">Upgrader / Investor (Not First-Time)</option>
-        </select>
-      </div>
+        <div>
+          <label className="block text-sm font-semibold text-slate-700 mb-1">Buyer Type</label>
+          <select 
+            value={isFTHB ? 'yes' : 'no'} 
+            onChange={e => setIsFTHB(e.target.value === 'yes')} 
+            className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-slate-900"
+          >
+            <option value="yes">First-Time Home Buyer</option>
+            <option value="no">Upgrader / Investor (Not First-Time)</option>
+          </select>
+        </div>
 
-      <button onClick={calculateRebate} style={{ width: '100%', padding: '12px', background: '#3498db', color: 'white', border: 'none', borderRadius: '5px', fontSize: '18px', cursor: 'pointer', marginTop: '10px' }}>
-        Calculate Final Price
-      </button>
+        <button 
+          onClick={calculateRebate} 
+          className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm transition-colors mt-2"
+        >
+          Calculate Final Price
+        </button>
+      </div>
 
       {results && (
-        <div style={{ marginTop: '25px', padding: '20px', backgroundColor: '#e8f4f8', borderRadius: '5px' }}>
-          <h3 style={{ marginTop: 0, color: '#2980b9' }}>Calculation Results</h3>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <span>Net Price (Bare Price):</span> <span>{formatter.format(results.netPrice)}</span>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <span>GST Refund (Federal):</span> <span>{formatter.format(results.gstRefund)}</span>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <span>PST Refund (Ontario):</span> 
-            <span style={{ color: results.pstRefund < 0 ? '#c0392b' : '#333' }}>
-              {results.pstRefund < 0 ? `- ${formatter.format(Math.abs(results.pstRefund))} (Owed)` : formatter.format(results.pstRefund)}
-            </span>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <span>Total Cash Rebate:</span> <span>{formatter.format(results.totalRebate)}</span>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px', paddingTop: '10px', borderTop: '2px solid #bdc3c7', fontWeight: 'bold', fontSize: '18px', color: '#27ae60' }}>
-            <span>Effective Final Price:</span> <span>{formatter.format(results.finalEffectivePrice)}</span>
+        <div className="mt-8 p-5 bg-blue-50 border border-blue-100 rounded-lg">
+          <h3 className="text-lg font-bold text-blue-900 mb-4">Calculation Results</h3>
+          
+          <div className="space-y-3 text-sm md:text-base">
+            <div className="flex justify-between text-slate-700">
+              <span className="font-medium">Net Price (Bare Price):</span> 
+              <span>{formatter.format(results.netPrice)}</span>
+            </div>
+            <div className="flex justify-between text-slate-700">
+              <span className="font-medium">GST Refund (Federal):</span> 
+              <span>{formatter.format(results.gstRefund)}</span>
+            </div>
+            <div className="flex justify-between text-slate-700">
+              <span className="font-medium">PST Refund (Ontario):</span> 
+              <span className={results.pstRefund < 0 ? 'text-rose-600 font-semibold' : 'text-slate-900'}>
+                {results.pstRefund < 0 ? `- ${formatter.format(Math.abs(results.pstRefund))} (Owed)` : formatter.format(results.pstRefund)}
+              </span>
+            </div>
+            <div className="flex justify-between font-semibold text-slate-800 pt-2 border-t border-blue-200">
+              <span>Total Cash Rebate:</span> 
+              <span>{formatter.format(results.totalRebate)}</span>
+            </div>
+            <div className="flex justify-between text-lg md:text-xl font-bold text-emerald-700 pt-3 mt-1">
+              <span>Effective Final Price:</span> 
+              <span>{formatter.format(results.finalEffectivePrice)}</span>
+            </div>
           </div>
         </div>
       )}
