@@ -247,7 +247,7 @@ export default function RebateCalculator() {
               <span>{language === 'zh' ? '现金退税总额:' : 'Total Cash Rebate:'}</span> 
               <span className="text-blue-700 text-lg">{formatter.format(results.totalRebate)}</span>
             </div>
-            <div className="flex justify-between items-center text-lg md:text-2xl font-bold text-emerald-700 pt-4 mt-2 border-t-2 border-emerald-200">
+            <div className="flex justify-between items-center text-lg md:text-2xl font-bold text-emerald-700 pt-4 mt-2">
               <span>{language === 'zh' ? '实际最终价格:' : 'Effective Final Price:'}</span> 
               <span className="bg-emerald-100 px-3 py-1 rounded-lg drop-shadow-sm">{formatter.format(results.finalEffectivePrice)}</span>
             </div>
