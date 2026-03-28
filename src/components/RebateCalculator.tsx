@@ -75,8 +75,8 @@ export default function RebateCalculator() {
   const formatter = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
 
   // Slider bounds
-  const minPrice = 300000;
-  const maxPrice = 2000000;
+  const minPrice = 0;
+  const maxPrice = 2500000;
   const sliderPercent = Math.max(0, Math.min(100, ((agreedPrice - minPrice) / (maxPrice - minPrice)) * 100));
 
   return (
