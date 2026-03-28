@@ -63,9 +63,7 @@ export default function IntroPage() {
               className="flex-1 flex justify-center md:justify-end"
             >
               <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-white/10 overflow-hidden shadow-2xl bg-gray-800">
-                <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-gray-500">
-                  <span className="text-lg">{language === 'zh' ? 'Jay Zhou头像' : 'Jay Zhou Profile'}</span>
-                </div>
+                <img src="/profile.jpg" alt="Jay Zhou Profile" className="w-full h-full object-cover" />
               </div>
             </motion.div>
           </div>
