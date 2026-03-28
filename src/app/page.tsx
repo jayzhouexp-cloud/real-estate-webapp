@@ -31,7 +31,7 @@ export default function IntroPage() {
                   {language === 'zh' ? '房地产专家' : 'Real Estate Professional'}
                 </span>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-                  {language === 'zh' ? '周杰' : 'Jay Zhou'} <span className="text-blue-500">.</span>
+                  {language === 'zh' ? 'Jay Zhou' : 'Jay Zhou'} <span className="text-blue-500">.</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-gray-300 font-light mt-4">
                   {language === 'zh' ? '为安大略省的投资者和房主提供基于数据的房地产策略。' : 'Data-driven real estate strategies for investors and homeowners in Ontario.'}
@@ -64,7 +64,7 @@ export default function IntroPage() {
             >
               <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-white/10 overflow-hidden shadow-2xl bg-gray-800">
                 <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-gray-500">
-                  <span className="text-lg">{language === 'zh' ? '周杰头像' : 'Jay Zhou Profile'}</span>
+                  <span className="text-lg">{language === 'zh' ? 'Jay Zhou头像' : 'Jay Zhou Profile'}</span>
                 </div>
               </div>
             </motion.div>
@@ -151,7 +151,7 @@ export default function IntroPage() {
         {/* Bio / Trust Section */}
         <section className="py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8">{language === 'zh' ? '为何选择与周杰合作？' : 'Why Work With Jay Zhou?'}</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-8">{language === 'zh' ? '为何选择与Jay Zhou合作？' : 'Why Work With Jay Zhou?'}</h2>
             <div className="grid md:grid-cols-3 gap-8 text-left">
               <div className="space-y-3">
                 <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '数据驱动' : 'Data-Driven'}</h3>
