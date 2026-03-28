@@ -28,7 +28,7 @@ export function Landing({ onSelect }: LandingProps) {
           Free Home Valuation Tool
         </h2>
         <p className="text-gray-600 text-center mt-2 max-w-lg mx-auto">
-          {language === 'zh' ? '只需' : 'Get an instant property valuation report by just'} <span className="font-bold text-orange-600">>{language === 'zh' ? '输入您的地址' : 'enter your address'}</span>. {language === 'zh' ? '查看您的房屋价值或在购买前检查公平市场价格。' : 'See what your home is worth or check fair market prices before you buy.'}
+          {language === 'zh' ? '只需' : 'Get an instant property valuation report by just'} <span className="font-bold text-orange-600"> {language === 'zh' ? '输入您的地址' : 'enter your address'}</span>. {language === 'zh' ? '查看您的房屋价值或在购买前检查公平市场价格。' : 'See what your home is worth or check fair market prices before you buy.'}
         </p>
       </div>
 
