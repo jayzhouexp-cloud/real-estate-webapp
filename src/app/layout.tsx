@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Jay Zhou Real Estate",
-  description: "Get a free, instant property valuation report for your home in Ontario.",
+  title: "Jay Zhou, Salesperson | GTA Real Estate Tools & Advisory",
+  description: "Data-driven GTA real estate tools (HST Rebate, Rental Cash Flow, Free Manual CMA Valuation) by Jay Zhou, Salesperson at Net More Real Estate Inc., Brokerage.",
 };
 
 export default function RootLayout({

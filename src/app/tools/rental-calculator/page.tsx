@@ -6,6 +6,7 @@ import { Calculator, DollarSign, Percent, TrendingUp, RefreshCw } from 'lucide-r
 import { useLanguage } from '@/context/LanguageContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { CalculatorLeadCard } from '@/components/CalculatorLeadCard';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function RentalCalculator() {
@@ -44,7 +45,9 @@ export default function RentalCalculator() {
     
     // ROI (Annual Cash Flow / Down Payment)
     const annualCashFlow = cashFlow * 12;
-    const roi = (annualCashFlow / downPayment) * 100;
+    const roi = downPayment > 0 ? (annualCashFlow / downPayment) * 100 : 0;
+    const monthlyNOI = values.rentalIncome - (totalExpenses - mortgagePayment);
+    const capRate = values.purchasePrice > 0 ? ((monthlyNOI * 12) / values.purchasePrice) * 100 : 0;
 
     return {
       downPayment,
@@ -53,6 +56,8 @@ export default function RentalCalculator() {
       totalExpenses,
       cashFlow,
       roi,
+      monthlyNOI,
+      capRate,
       vacancyCost,
       managementCost
     };
@@ -85,7 +90,9 @@ export default function RentalCalculator() {
       <div className="text-center mb-12">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{language === 'zh' ? '租金回报计算器' : 'Rental Property Calculator'}</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
-          Analyze potential investment properties quickly. Calculate cash flow, ROI, and mortgage payments to make smarter decisions.
+          {language === 'zh'
+            ? '快速测算潜在投资物业的月供、每月现金流与投资回报率，辅助理性决策。'
+            : 'Analyze potential investment properties quickly. Calculate cash flow, ROI, and mortgage payments to make smarter decisions.'}
         </p>
       </div>
 
@@ -94,7 +101,7 @@ export default function RentalCalculator() {
         <div className="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-200 h-fit">
           <h3 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
             <Calculator className="w-5 h-5 text-blue-600" />
-            Property Details
+            {language === 'zh' ? '物业与贷款参数' : 'Property Details'}
           </h3>
           
           <div className="space-y-6">
@@ -240,7 +247,7 @@ export default function RentalCalculator() {
                 <h3 className="text-sm font-bold uppercase tracking-wide text-gray-800">{language === 'zh' ? '资本化率 (Cap Rate)' : 'Cap Rate'}</h3>
               </div>
               <p className="text-3xl font-bold text-gray-900">
-                {((((values.rentalIncome * 12) - (results.totalExpenses - results.mortgagePayment) * 12) / values.purchasePrice) * 100).toFixed(2)}%
+                {results.capRate.toFixed(2)}%
               </p>
             </div>
           </div>
@@ -280,10 +287,51 @@ export default function RentalCalculator() {
 
               <div className="flex justify-between items-center p-3 bg-gray-900 text-white rounded-lg mt-4">
                 <span className="font-medium">{language === 'zh' ? '净营业收入 (每月)' : 'Net Operating Income (Monthly)'}</span>
-                <span className="font-bold">{formatter.format(values.rentalIncome - (results.totalExpenses - results.mortgagePayment))}</span>
+                <span className="font-bold">{formatter.format(results.monthlyNOI)}</span>
               </div>
             </div>
+
+            <p className="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 leading-relaxed">
+              {language === 'zh'
+                ? '免责声明：以上收益与现金流测算仅供参考，不构成投资、贷款或税务建议。实际租金与持有成本请结合社区成交租赁记录与贷款机构核定。'
+                : 'Disclaimer: Cash flow and ROI projections are estimates for informational purposes only and do not constitute financial, mortgage, or tax advice.'}
+            </p>
           </div>
+
+          <CalculatorLeadCard
+            source="rental-calculator"
+            summaryBadge={{
+              zh: `当前测算：${formatter.format(values.purchasePrice)} · 月现金流 ${formatter.format(results.cashFlow)} · Cap Rate ${results.capRate.toFixed(2)}%`,
+              en: `Current Model: ${formatter.format(values.purchasePrice)} · Cash Flow ${formatter.format(results.cashFlow)}/mo · Cap Rate ${results.capRate.toFixed(2)}%`,
+            }}
+            title={{
+              zh: '有具体看中的投资盘？发我帮你核对真实租金与现金流',
+              en: 'Have a specific GTA property in mind? Let me verify the real comps',
+            }}
+            subtitle={{
+              zh: '把地址或 MLS 编号留给我，我晚上结合 MLS 近期真实出租成交与地税帮你复核这组账，绝不催单。',
+              en: 'Share the address or MLS# and I will cross-check recent MLS lease comps and taxes against your numbers in the evening.',
+            }}
+            ctaLabel={{
+              zh: '请帮我核对这套房',
+              en: 'Verify These Numbers',
+            }}
+            notesPlaceholder={{
+              zh: '贴上房源地址、MLS# 或意向区域（选填）',
+              en: 'Paste property address, MLS#, or target GTA area (optional)',
+            }}
+            context={{
+              purchasePrice: formatter.format(values.purchasePrice),
+              downPaymentPercent: `${values.downPaymentPercent}%`,
+              interestRate: `${values.interestRate}%`,
+              loanTerm: `${values.loanTerm} yrs`,
+              rentalIncome: formatter.format(values.rentalIncome),
+              monthlyCashFlow: formatter.format(results.cashFlow),
+              cashOnCashROI: `${results.roi.toFixed(2)}%`,
+              capRate: `${results.capRate.toFixed(2)}%`,
+              monthlyNOI: formatter.format(results.monthlyNOI),
+            }}
+          />
         </div>
       </div>
       </div>

@@ -1,8 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 type Language = 'zh' | 'en';
+
+const STORAGE_KEY = 'preferred-language';
 
 interface LanguageContextType {
   language: Language;
@@ -12,8 +14,35 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Use a slight delay to hydrate language if desired, but default is 'zh'.
-  const [language, setLanguage] = useState<Language>('zh');
+  const [language, setLanguageState] = useState<Language>('zh');
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = params.get('lang');
+      if (queryLang === 'en' || queryLang === 'zh') {
+        setLanguageState(queryLang);
+        window.localStorage.setItem(STORAGE_KEY, queryLang);
+        return;
+      }
+
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en' || saved === 'zh') {
+        setLanguageState(saved);
+      }
+    } catch {
+      // Ignore storage access issues in restricted contexts
+    }
+  }, []);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage access issues
+    }
+  }, []);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>

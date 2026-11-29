@@ -8,26 +8,54 @@ import { ContactStep } from '@/components/wizard/ContactStep';
 import { SuccessStep } from '@/components/wizard/SuccessStep';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import type { AutomatedValuationReport } from '@/lib/valuationEngine';
 
 type FormData = {
   intent: string;
   location: string;
-  contact: { name: string; email: string; phone: string };
+  contact: {
+    name: string;
+    email: string;
+    phone: string;
+    wechat: string;
+    preferredTime: string;
+  };
 };
 
 export default function HomeValuationTool() {
   const [step, setStep] = useState(0);
+  const [valuation, setValuation] = useState<AutomatedValuationReport | null>(null);
   const [data, setData] = useState<FormData>({
     intent: '',
     location: '',
-    contact: { name: '', email: '', phone: '' },
+    contact: {
+      name: '',
+      email: '',
+      phone: '',
+      wechat: '',
+      preferredTime: 'wechat_email',
+    },
   });
 
   const nextStep = () => setStep((prev) => prev + 1);
   const prevStep = () => setStep((prev) => prev - 1);
 
-  const updateData = (key: keyof FormData, value: any) => {
-    setData((prev) => ({ ...prev, [key]: value }));
+  const handleIntentSelect = (intent: string) => {
+    setData((prev) => ({ ...prev, intent }));
+    nextStep();
+  };
+
+  const handleLocationNext = (address: string) => {
+    setData((prev) => ({ ...prev, location: address }));
+    nextStep();
+  };
+
+  const handleContactSubmit = (
+    contact: FormData['contact'],
+    generatedValuation: AutomatedValuationReport | null
+  ) => {
+    setData((prev) => ({ ...prev, contact }));
+    setValuation(generatedValuation);
     nextStep();
   };
 
@@ -35,39 +63,51 @@ export default function HomeValuationTool() {
     <div className="min-h-screen flex flex-col relative bg-gray-50">
       <Header />
       <div className="flex-grow flex flex-col items-center justify-center relative py-12 px-4">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0 bg-cover bg-center bg-fixed" style={{
-         backgroundImage: "linear-gradient(rgba(27, 89, 152, 0.60), rgba(27, 89, 152, 0.60)), url('/hero-bg.jpg')"
-      }} />
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(27, 89, 152, 0.60), rgba(27, 89, 152, 0.60)), url('/hero-bg.jpg')",
+          }}
+        />
 
-      <div className="relative z-10 w-full max-w-4xl mx-auto">
-        <AnimatePresence mode="wait">
-        {step === 0 && (
-          <div key="landing" className="w-full">
-            <Landing onSelect={(intent) => updateData('intent', intent)} />
-          </div>
-        )}
-        {step === 1 && (
-          <div key="location" className="w-full">
-            <LocationStep onNext={(loc) => updateData('location', loc)} onBack={prevStep} />
-          </div>
-        )}
-        {step === 2 && (
-          <div key="contact" className="w-full">
-            <ContactStep 
-              address={data.location}
-              onSubmit={(contact) => updateData('contact', contact)} 
-              onBack={prevStep} 
-            />
-          </div>
-        )}
-        {step === 3 && (
-          <div key="success" className="w-full">
-            <SuccessStep />
-          </div>
-        )}
-      </AnimatePresence>
-      </div>
+        <div className="relative z-10 w-full max-w-4xl mx-auto">
+          <AnimatePresence mode="wait">
+            {step === 0 && (
+              <div key="landing" className="w-full">
+                <Landing onSelect={handleIntentSelect} />
+              </div>
+            )}
+            {step === 1 && (
+              <div key="location" className="w-full">
+                <LocationStep
+                  initialAddress={data.location}
+                  onNext={handleLocationNext}
+                  onBack={prevStep}
+                />
+              </div>
+            )}
+            {step === 2 && (
+              <div key="contact" className="w-full">
+                <ContactStep
+                  intent={data.intent}
+                  address={data.location}
+                  onSubmit={handleContactSubmit}
+                  onBack={prevStep}
+                />
+              </div>
+            )}
+            {step === 3 && (
+              <div key="success" className="w-full">
+                <SuccessStep
+                  address={data.location}
+                  email={data.contact.email}
+                  valuation={valuation}
+                />
+              </div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
       <Footer />
     </div>

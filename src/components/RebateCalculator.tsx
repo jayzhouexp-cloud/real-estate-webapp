@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Home, Briefcase, UserCheck, RefreshCw } from 'lucide-react';
+import { CalculatorLeadCard } from '@/components/CalculatorLeadCard';
 
 export default function RebateCalculator() {
   const { language } = useLanguage();
@@ -252,7 +253,50 @@ export default function RebateCalculator() {
               <span className="bg-emerald-100 px-3 py-1 rounded-lg drop-shadow-sm">{formatter.format(results.finalEffectivePrice)}</span>
             </div>
           </div>
+
+          <p className="mt-4 pt-3 border-t border-blue-200/70 text-xs text-slate-600 leading-relaxed">
+            {language === 'zh'
+              ? '免责声明：以上退税测算仅供购房参考，不构成税务或法律意见。实际退税资格与金额请以加拿大税务局 (CRA)、安省财政厅最新政策及您的房产律师/会计师核定为准。'
+              : 'Disclaimer: These calculations are estimates for informational purposes only and do not constitute tax or legal advice. Eligibility and final rebate amounts are subject to CRA, Ontario Ministry of Finance rules, and verification by your real estate lawyer or accountant.'}
+          </p>
         </div>
+      )}
+
+      {results && (
+        <CalculatorLeadCard
+          source="hst-rebate"
+          summaryBadge={{
+            zh: `当前测算：${formatter.format(agreedPrice)} 新房 · 预计退税 ${formatter.format(results.totalRebate)}`,
+            en: `Current Estimate: ${formatter.format(agreedPrice)} New Build · Est. Rebate ${formatter.format(results.totalRebate)}`,
+          }}
+          title={{
+            zh: `想看 ${formatter.format(agreedPrice)} 左右、可享退税的 GTA 新房清单？`,
+            en: `Want GTA new-build options around ${formatter.format(agreedPrice)}?`,
+          }}
+          subtitle={{
+            zh: '留下微信或邮箱，我晚上根据你的预算和自住/投资用途，发你几套精选 GTA 新盘或楼花对比，绝不刷屏推销。',
+            en: 'Leave your WeChat or email—I will send curated GTA new-build / pre-construction comparisons matching your budget in the evening, with zero pressure.',
+          }}
+          ctaLabel={{
+            zh: '发送给我 · 获取匹配新盘',
+            en: 'Send Matching New Builds',
+          }}
+          notesPlaceholder={{
+            zh: '意向 GTA 区域或房型（选填，例如 Markham / Vaughan 镇屋）',
+            en: 'Preferred GTA area or home type (optional, e.g. Markham townhome)',
+          }}
+          context={{
+            agreedPrice: formatter.format(agreedPrice),
+            basePrice: formatter.format(results.netPrice),
+            purchaseDate,
+            propertyUsage: isPrimary ? 'Primary Residence' : 'Investment (Rental)',
+            buyerType: isFTHB ? 'First-Time Buyer' : 'Upgrader / Investor',
+            gstRefund: formatter.format(results.gstRefund),
+            pstRefund: formatter.format(results.pstRefund),
+            totalRebate: formatter.format(results.totalRebate),
+            effectiveFinalPrice: formatter.format(results.finalEffectivePrice),
+          }}
+        />
       )}
     </div>
   );

@@ -1,14 +1,18 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { Calculator, Home, TrendingUp, CheckCircle, ArrowRight, Percent } from 'lucide-react';
+import { WeChatModal } from '@/components/WeChatModal';
+import { Calculator, Home, TrendingUp, CheckCircle, ArrowRight, Percent, MessageCircle, Calendar } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { SITE_CONFIG } from '@/config/site';
 
 export default function IntroPage() {
   const { language } = useLanguage();
+  const [wechatOpen, setWechatOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans">
@@ -28,13 +32,17 @@ export default function IntroPage() {
                 transition={{ duration: 0.6 }}
               >
                 <span className="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold mb-4 border border-blue-500/30">
-                  {language === 'zh' ? '房地产专家' : 'Real Estate Professional'}
+                  {language === 'zh'
+                    ? `${SITE_CONFIG.tradeName} · ${SITE_CONFIG.designation.zh} | ${SITE_CONFIG.brokerage}`
+                    : `${SITE_CONFIG.tradeName} · ${SITE_CONFIG.designation.en} | ${SITE_CONFIG.brokerage}`}
                 </span>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-                  {language === 'zh' ? 'Jay Zhou' : 'Jay Zhou'} <span className="text-blue-500">.</span>
+                  {SITE_CONFIG.tradeName} <span className="text-blue-500">.</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-gray-300 font-light mt-4">
-                  {language === 'zh' ? '为安大略省的投资者和房主提供基于数据的房地产策略。' : 'Data-driven real estate strategies for investors and homeowners in Ontario.'}
+                  {language === 'zh'
+                    ? '为大多伦多地区 (GTA) 的买家、房主和投资者提供数据驱动的买房卖房分析。'
+                    : 'Data-driven real estate analysis for GTA buyers, homeowners, and investors.'}
                 </p>
               </motion.div>
               
@@ -56,6 +64,39 @@ export default function IntroPage() {
                   {language === 'zh' ? 'HST退税计算器' : 'HST Rebate Calculator'}
                 </Link>
               </div>
+
+              {/* Async Contact Strip (WeChat + Google Meet Booking) */}
+              <div className="pt-2 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setWechatOpen(true)}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-emerald-400" />
+                    <span>{language === 'zh' ? '扫码加微信咨询' : 'Chat on WeChat'}</span>
+                  </button>
+
+                  {SITE_CONFIG.bookingUrl && (
+                    <a
+                      href={SITE_CONFIG.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
+                    >
+                      <Calendar className="w-4 h-4 text-blue-300" />
+                      <span>
+                        {language === 'zh'
+                          ? '预约 15 分钟视频通话 (Google Meet)'
+                          : 'Book 15-Min Video Call (Google Meet)'}
+                      </span>
+                    </a>
+                  )}
+                </div>
+                <p className="text-xs text-slate-300">
+                  {SITE_CONFIG.availabilityNote[language]}
+                </p>
+              </div>
             </div>
 
             {/* Profile Image Placeholder */}
@@ -66,7 +107,7 @@ export default function IntroPage() {
               className="flex-1 flex justify-center md:justify-end"
             >
               <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-white/10 overflow-hidden shadow-2xl bg-gray-800">
-                <img src="/profile.jpg" alt="Jay Zhou Profile" className="w-full h-full object-cover" />
+                <img src="/profile.jpg?v=2" alt="Jay Zhou Profile" className="w-full h-full object-cover object-[center_18%]" />
               </div>
             </motion.div>
           </div>
@@ -114,13 +155,15 @@ export default function IntroPage() {
                     <CheckCircle className="w-6 h-6 text-orange-600" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
-                    {language === 'zh' ? '即时房屋估价' : 'Instant Home Valuation'}
+                    {language === 'zh' ? '即时 GTA 房屋估价报告' : 'Instant GTA Home Valuation'}
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    {language === 'zh' ? '根据您所在社区的近期销售情况，获取您的房产价值的实时估算。完美适用于卖家和再融资。' : "Get a real-time estimate of your property's value based on recent sales in your neighborhood. Perfect for sellers and refinancing."}
+                    {language === 'zh'
+                      ? '输入物业地址即可自动生成所属 GTA 城市市场基准与成交参考报告，同步发送至您的邮箱。'
+                      : 'Enter your address to immediately generate an automated GTA market benchmark & valuation report sent straight to your inbox.'}
                   </p>
                   <span className="inline-flex items-center text-orange-600 font-semibold group-hover:translate-x-2 transition-transform">
-                    {language === 'zh' ? '获取免费估价' : 'Get Free Estimate'} <ArrowRight className="w-4 h-4 ml-2" />
+                    {language === 'zh' ? '立即生成报告' : 'Get Instant Report'} <ArrowRight className="w-4 h-4 ml-2" />
                   </span>
                 </div>
               </Link>
@@ -158,23 +201,70 @@ export default function IntroPage() {
             <h2 className="text-3xl font-bold text-gray-900 mb-8">{language === 'zh' ? '为何选择与Jay Zhou合作？' : 'Why Work With Jay Zhou?'}</h2>
             <div className="grid md:grid-cols-3 gap-8 text-left">
               <div className="space-y-3">
-                <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '数据驱动' : 'Data-Driven'}</h3>
-                <p className="text-gray-600">{language === 'zh' ? '我不靠猜测。我利用市场数据、租金分析和社区趋势来指导您的决策。' : "I don't guess. I use market data, rental analytics, and neighborhood trends to guide your decisions."}</p>
+                <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '数据驱动 · 深耕 GTA' : 'Data-Driven · GTA Focus'}</h3>
+                <p className="text-gray-600">{language === 'zh' ? '我不靠猜测。结合大多伦多地区 MLS 真实成交、租金现金流与退税政策，帮您算清每一笔账。' : "I don't guess. I combine GTA MLS comparable data, rental cash-flow math, and rebate rules to guide every decision."}</p>
               </div>
               <div className="space-y-3">
-                <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '聚焦投资' : 'Investor Focused'}</h3>
-                <p className="text-gray-600">{language === 'zh' ? '专注于多户住宅和投资物业。我深谙资本化率、现金流和增值。' : 'Specializing in multi-family and investment properties. I understand cap rates, cash flow, and appreciation.'}</p>
+                <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '零推销压力' : 'No-Pressure Advisory'}</h3>
+                <p className="text-gray-600">{language === 'zh' ? '先算清账、看清风险，绝不催促下单。适合喜欢独立思考、希望把数字看明白的买家与房主。' : 'Run the numbers first and see the risks clearly—zero pressure to buy or sell before you are ready.'}</p>
               </div>
               <div className="space-y-3">
-                <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '全方位服务' : 'Full Service'}</h3>
-                <p className="text-gray-600">{language === 'zh' ? '从房屋布置到交接，我的团队会处理每一个细节，确保交易顺利进行。' : 'From staging to closing, my team handles every detail to ensure a smooth transaction.'}</p>
+                <h3 className="font-bold text-xl text-gray-900">{language === 'zh' ? '亲自跟进 · 晚间与周末灵活沟通' : 'Personal Guidance · Evenings & Weekends'}</h3>
+                <p className="text-gray-600">{language === 'zh' ? '每份估价与看房需求均由我本人亲自处理。微信与邮件随时留言，工作日傍晚及周末均可视频或看房。' : 'Every valuation and inquiry is handled personally by me, with flexible weekday evening and weekend availability.'}</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Async Conversion Section */}
+        <section className="py-16 bg-slate-900 text-white">
+          <div className="max-w-4xl mx-auto px-4 text-center space-y-5">
+            <h2 className="text-2xl md:text-3xl font-bold">
+              {language === 'zh'
+                ? '不确定从哪里开始？先聊聊你的需求'
+                : "Not sure where to start? Let's run the numbers together"}
+            </h2>
+            <p className="text-slate-300 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+              {language === 'zh'
+                ? '无论是 GTA 首套自住、换房卖房，还是投资房现金流测算，都欢迎随时加微信留言或预约晚间/周末 15 分钟视频交流。'
+                : 'Whether you are buying your first GTA home, selling, or analyzing an investment property, message me on WeChat anytime or book a 15-minute evening/weekend video call.'}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setWechatOpen(true)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{language === 'zh' ? '扫码加微信' : 'Scan WeChat QR'}</span>
+              </button>
+
+              {SITE_CONFIG.bookingUrl && (
+                <a
+                  href={SITE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-colors"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>{language === 'zh' ? '预约 Google Meet 视频通话' : 'Book Google Meet Video Call'}</span>
+                </a>
+              )}
+
+              <Link
+                href="/tools/home-valuation"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-600 hover:bg-slate-800 text-slate-100 font-semibold transition-colors"
+              >
+                <span>{language === 'zh' ? '获取即时房屋市场报告' : 'Get Instant Property Report'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
       <Footer />
+      <WeChatModal open={wechatOpen} onClose={() => setWechatOpen(false)} />
     </div>
   );
 }
