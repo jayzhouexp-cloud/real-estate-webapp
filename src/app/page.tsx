@@ -107,7 +107,11 @@ export default function IntroPage() {
               className="flex-1 flex justify-center md:justify-end"
             >
               <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-white/10 overflow-hidden shadow-2xl bg-gray-800">
-                <img src="/profile.jpg?v=2" alt="Jay Zhou Profile" className="w-full h-full object-cover object-[center_18%]" />
+                <img
+                  src="/profile.jpg?v=2"
+                  alt="Jay Zhou Profile"
+                  className="w-full h-full object-cover object-[center_18%] origin-[50%_22%] scale-[1.16] -translate-x-[6%]"
+                />
               </div>
             </motion.div>
           </div>
