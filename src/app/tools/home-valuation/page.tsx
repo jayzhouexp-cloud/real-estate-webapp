@@ -100,8 +100,10 @@ export default function HomeValuationTool() {
             {step === 3 && (
               <div key="success" className="w-full">
                 <SuccessStep
+                  intent={data.intent}
                   address={data.location}
                   email={data.contact.email}
+                  name={data.contact.name}
                   valuation={valuation}
                 />
               </div>

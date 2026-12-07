@@ -2,10 +2,15 @@ import { NextResponse } from 'next/server';
 import { SITE_CONFIG } from '@/config/site';
 import { escapeHtml } from '@/lib/adminAuth';
 import { createLead, getStorageMode } from '@/lib/leadStore';
+import { buildDynamicOpinionReport } from '@/lib/pdf/buildDynamicReport';
+import { renderOpinionPdfBuffer } from '@/lib/pdf/renderOpinionPdf';
 import {
   AutomatedValuationReport,
   generateAutomatedValuation,
 } from '@/lib/valuationEngine';
+
+export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 type LeadSource = 'home-valuation' | 'hst-rebate' | 'rental-calculator' | 'booking' | 'general';
 
@@ -51,6 +56,7 @@ async function sendResendEmail(
     subject: string;
     html: string;
     reply_to?: string;
+    attachments?: Array<{ filename: string; content: string }>;
   }
 ) {
   const response = await fetch('https://api.resend.com/emails', {
@@ -434,12 +440,52 @@ export async function POST(request: Request) {
         context,
         valuation,
       });
+
+      let attachments: Array<{ filename: string; content: string }> | undefined;
+      if (source === 'home-valuation' && address && valuation) {
+        try {
+          const mode = context.intent === 'sell' ? 'seller' : 'buyer';
+          const reportData = await buildDynamicOpinionReport({
+            address,
+            mode,
+            language,
+            clientEmail: email,
+            clientName: name,
+            valuation,
+          });
+          const pdfBuffer = await renderOpinionPdfBuffer(reportData);
+          const safeSlug = address
+            .replace(/[^a-zA-Z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')
+            .slice(0, 48);
+          attachments = [
+            {
+              filename: `Opinion-of-Value-${safeSlug || 'GTA'}.pdf`,
+              content: pdfBuffer.toString('base64'),
+            },
+          ];
+        } catch (pdfErr) {
+          console.error('[LEAD_PDF_ATTACHMENT_ERROR]', pdfErr);
+        }
+      }
+
+      const pdfNoticeHtml = attachments
+        ? language === 'zh'
+          ? '<p style="margin:12px 0;padding:12px 14px;background:#f0f9ff;border-left:4px solid #1d4ed8;color:#0f172a;font-size:14px;">📎 <strong>附件说明：</strong>随邮件已附上为您定制生成的 <strong>5 页图文版《住宅房产估价意见与行动策略报告 (PDF)》</strong>（含实景街景图、社区 12 个月走势、2× 高清地图与装修预算回报清单），请查收附件。</p>'
+          : '<p style="margin:12px 0;padding:12px 14px;background:#f0f9ff;border-left:4px solid #1d4ed8;color:#0f172a;font-size:14px;">📎 <strong>PDF Attached:</strong> Open the attached <strong>5-page Residential Opinion of Value & Strategy Report (PDF)</strong> featuring real street-view imagery, 12-month price trends, neighborhood comps, and ROI recommendations.</p>'
+        : '';
+
+      const finalHtml = pdfNoticeHtml
+        ? autoReply.html.replace('</p>', `</p>${pdfNoticeHtml}`)
+        : autoReply.html;
+
       await sendResendEmail(resendApiKey, {
         from: fromEmail,
         to: [email],
         subject: autoReply.subject,
-        html: autoReply.html,
+        html: finalHtml,
         reply_to: toEmail,
+        ...(attachments ? { attachments } : {}),
       });
     } catch (err) {
       console.error('[RESEND_AUTOREPLY_ERROR]', err);

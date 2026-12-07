@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { CheckCircle, Calendar, ArrowLeft, MessageCircle, BarChart3, TrendingUp } from 'lucide-react';
+import { CheckCircle, Calendar, ArrowLeft, MessageCircle, BarChart3, TrendingUp, FileDown } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { SITE_CONFIG } from '@/config/site';
 import { WeChatModal } from '@/components/WeChatModal';
@@ -11,8 +11,10 @@ import { matchGtaMarketBenchmark, GTA_MARKET_BENCHMARKS_META } from '@/data/gtaM
 import type { AutomatedValuationReport } from '@/lib/valuationEngine';
 
 interface SuccessStepProps {
+  intent?: string;
   address?: string;
   email?: string;
+  name?: string;
   valuation?: AutomatedValuationReport | null;
 }
 
@@ -22,9 +24,20 @@ const cadFormatter = new Intl.NumberFormat('en-CA', {
   maximumFractionDigits: 0,
 });
 
-export function SuccessStep({ address, email, valuation }: SuccessStepProps) {
+export function SuccessStep({ intent, address, email, name, valuation }: SuccessStepProps) {
   const { language } = useLanguage();
   const [wechatOpen, setWechatOpen] = useState(false);
+
+  const reportMode = intent === 'sell' ? 'seller' : 'buyer';
+  const pdfDownloadUrl = address
+    ? `/api/report/download?${new URLSearchParams({
+        address,
+        mode: reportMode,
+        lang: language,
+        email: email || 'client@jayzhou.ca',
+        ...(name ? { name } : {}),
+      }).toString()}`
+    : null;
 
   const fallbackMatch = matchGtaMarketBenchmark(address);
   const cityLabel = valuation?.city[language] || fallbackMatch.benchmark.city[language];
@@ -178,6 +191,18 @@ export function SuccessStep({ address, email, valuation }: SuccessStepProps) {
         </div>
 
         <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+          {pdfDownloadUrl && (
+            <a
+              href={pdfDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-xl transition-colors shadow-md"
+            >
+              <FileDown className="w-4 h-4" />
+              {language === 'zh' ? '下载 5 页实景 PDF 估价报告' : 'Download 5-Page Visual PDF Report'}
+            </a>
+          )}
+
           <button
             type="button"
             onClick={() => setWechatOpen(true)}
