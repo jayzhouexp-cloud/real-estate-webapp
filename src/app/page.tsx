@@ -41,8 +41,8 @@ export default function IntroPage() {
                 </h1>
                 <p className="text-xl md:text-2xl text-gray-300 font-light mt-4">
                   {language === 'zh'
-                    ? '为大多伦多地区 (GTA) 的买家、房主和投资者提供数据驱动的买房卖房分析。'
-                    : 'Data-driven real estate analysis for GTA buyers, homeowners, and investors.'}
+                    ? '用数据看清大多伦多地区 (GTA) 的买房、卖房和投资选择。'
+                    : 'Use data to make informed buying, selling, and investing decisions in the GTA.'}
                 </p>
               </motion.div>
               
