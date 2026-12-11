@@ -37,8 +37,8 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} JayZhou.ca.{' '}
             {language === 'zh'
-              ? '版权所有。无意招揽已与其他经纪签署代理协议的买家或卖家。本站计算结果仅供参考，不构成税务或法律建议。'
-              : 'All Rights Reserved. Not intended to solicit buyers or sellers currently under agency agreement. Calculators provide estimates only and do not constitute tax or legal advice.'}
+              ? '版权所有。本站计算结果仅供参考，不构成税务或法律建议。'
+              : 'All Rights Reserved. Calculators provide estimates only and do not constitute tax or legal advice.'}
           </p>
         </div>
       </div>
