@@ -17,8 +17,16 @@ export type BudgetInputs = {
 export const downtown = { tax: 3053.89, condo: 434.38 };
 export const northYork = { tax: 2570.49, condo: 909.49 };
 export const defaults: BudgetInputs = {
-  income: 100000, down: 86000, debts: 900, rate: 4, ...downtown, heat: 50, years: 25, insured: true,
+  income: 100000, down: 86000, debts: 0, rate: 4, ...downtown, heat: 50, years: 25, insured: true,
 };
+
+// The video compares walking with 12 round trips at the adult PRESTO fare.
+// Travel is a cash expense, separate from mortgage qualification.
+export function videoCosts(housing: number, income: number, area: 'dt' | 'ny') {
+  const commute = area === 'ny' ? 12 * 2 * 3.30 : 0;
+  const total = housing + commute;
+  return { commute, total, share: total * 12 / income };
+}
 
 export function minimumDown(price: number, insured: boolean) {
   if (!insured || price >= 1500000) return price / 5;

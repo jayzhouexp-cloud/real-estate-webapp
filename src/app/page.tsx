@@ -140,7 +140,7 @@ export default function IntroPage() {
                   {language === 'zh' ? '购房预算计算器' : 'Home Affordability Calculator'}
                 </h3>
                 <p className="text-slate-200 mb-6">
-                  {language === 'zh' ? '填入年薪、首付和车贷，估算能买多少钱的房子、月供和压力测试结果。无需注册。' : 'Estimate your price ceiling, mortgage payments and debt ratios using your income, down payment and debts. No signup required.'}
+                  {language === 'zh' ? '填入年薪和首付，估算购房预算和每月房贷。无需注册。' : 'Enter your income and down payment to estimate your home budget and monthly mortgage payment. No signup required.'}
                 </p>
                 <span className="inline-flex items-center text-blue-200 font-semibold group-hover:translate-x-2 transition-transform">
                   {language === 'zh' ? '算算我能买多少' : 'Estimate My Budget'} <ArrowRight className="w-4 h-4 ml-2" />
