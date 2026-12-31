@@ -12,7 +12,7 @@ import {
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-type LeadSource = 'home-valuation' | 'hst-rebate' | 'rental-calculator' | 'booking' | 'general';
+type LeadSource = 'home-valuation' | 'hst-rebate' | 'rental-calculator' | 'affordability' | 'booking' | 'general';
 
 type LeadPayload = {
   source: LeadSource;
@@ -31,6 +31,7 @@ const VALID_SOURCES = new Set<LeadSource>([
   'home-valuation',
   'hst-rebate',
   'rental-calculator',
+  'affordability',
   'booking',
   'general',
 ]);

@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/config/site';
 import { WeChatModal } from '@/components/WeChatModal';
 
 interface CalculatorLeadCardProps {
-  source: 'hst-rebate' | 'rental-calculator';
+  source: 'hst-rebate' | 'rental-calculator' | 'affordability';
   title: { zh: string; en: string };
   subtitle: { zh: string; en: string };
   ctaLabel: { zh: string; en: string };
@@ -103,12 +103,12 @@ export function CalculatorLeadCard({
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div className="text-sm leading-relaxed">
                 <p className="font-bold">
-                  {language === 'zh'
+                  {source === 'affordability' ? (language === 'zh' ? '已收到你的咨询。' : 'Your inquiry was received.') : language === 'zh'
                     ? '已收到你的测算数据与联系方式！'
                     : 'Received your calculation & contact info!'}
                 </p>
                 <p className="mt-1 text-emerald-800">
-                  {language === 'zh'
+                  {source === 'affordability' ? (language === 'zh' ? 'Jay 会按你留下的联系方式回复。你也可以加微信或预约视频咨询。' : 'Jay will use your preferred contact details to reply. You can also use WeChat or book a call.') : language === 'zh'
                     ? '我会在今晚/24 小时内结合你刚才算好的这组参数整理回复你。也可以直接扫码加微信或预约晚间视频沟通：'
                     : 'I will review your exact numbers and reply within 24 hours. You can also add me on WeChat or book an evening video call:'}
                 </p>

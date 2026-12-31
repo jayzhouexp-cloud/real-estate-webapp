@@ -46,7 +46,11 @@ export default function IntroPage() {
                 </p>
               </motion.div>
               
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 pt-4">
+                <Link href="/tools/affordability" className="px-5 py-4 bg-white text-blue-900 rounded-xl font-bold text-lg hover:bg-blue-50 flex items-center justify-center gap-2">
+                  <Calculator className="w-5 h-5" />
+                  {language === 'zh' ? '算购房预算' : 'Check My Budget'}
+                </Link>
                 <Link 
                   href="/tools/home-valuation" 
                   className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 group"
@@ -127,7 +131,21 @@ export default function IntroPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 gap-8">
+              <Link href="/tools/affordability" className="group relative bg-slate-900 text-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all overflow-hidden">
+                <div className="w-12 h-12 bg-blue-900 rounded-xl flex items-center justify-center mb-6">
+                  <Calculator className="w-6 h-6 text-blue-100" />
+                </div>
+                <h3 className="text-2xl font-bold mb-2">
+                  {language === 'zh' ? '购房预算计算器' : 'Home Affordability Calculator'}
+                </h3>
+                <p className="text-slate-200 mb-6">
+                  {language === 'zh' ? '填入年薪、首付和车贷，估算能买多少钱的房子、月供和压力测试结果。无需注册。' : 'Estimate your price ceiling, mortgage payments and debt ratios using your income, down payment and debts. No signup required.'}
+                </p>
+                <span className="inline-flex items-center text-blue-200 font-semibold group-hover:translate-x-2 transition-transform">
+                  {language === 'zh' ? '算算我能买多少' : 'Estimate My Budget'} <ArrowRight className="w-4 h-4 ml-2" />
+                </span>
+              </Link>
               {/* Tool 1: Rental Calculator */}
               <Link href="/tools/rental-calculator" className="group relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border border-gray-100 overflow-hidden">
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">

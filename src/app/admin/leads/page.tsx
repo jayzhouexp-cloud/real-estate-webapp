@@ -28,6 +28,7 @@ const SOURCE_LABELS: Record<string, { label: string; color: string }> = {
   'home-valuation': { label: '房屋估价', color: 'bg-orange-100 text-orange-800 border-orange-200' },
   'hst-rebate': { label: 'HST 退税计算', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
   'rental-calculator': { label: '租金回报计算', color: 'bg-blue-100 text-blue-800 border-blue-200' },
+  'affordability': { label: '购房预算', color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
   booking: { label: '视频预约', color: 'bg-purple-100 text-purple-800 border-purple-200' },
   general: { label: '常规咨询', color: 'bg-slate-100 text-slate-700 border-slate-200' },
 };
@@ -401,6 +402,7 @@ export default function AdminLeadsDashboardPage() {
                 <option value="home-valuation">房屋估价</option>
                 <option value="hst-rebate">HST 退税计算</option>
                 <option value="rental-calculator">租金回报计算</option>
+                <option value="affordability">购房预算</option>
               </select>
 
               <select
